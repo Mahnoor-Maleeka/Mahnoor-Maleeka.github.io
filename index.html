@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mahnoor Maleeka Shahzad | Software Engineer</title>
+  <title>Mahnoor Maleeka Shahzad | Engineer</title>
   <meta name="description" content="I find the work your team is still doing by hand and replace it with software. Salesforce, API integrations, web apps and machine learning.">
   <meta property="og:title" content="Mahnoor Maleeka Shahzad">
   <meta property="og:description" content="I find the work your team is still doing by hand and replace it with software.">
@@ -20,7 +20,7 @@
 
 <header class="topbar" id="topbar">
   <div class="container topbar-inner">
-    <a href="#top" class="logo">mahnoor<span>.</span></a>
+    <a href="#top" class="logo">Mahnoor Maleeka Shahzad<span>.</span></a>
     <nav class="nav">
       <a href="#problems">Problems I solve</a>
       <a href="#work">Work</a>
@@ -36,7 +36,7 @@
   <!-- HERO -->
   <section class="hero container">
     <div class="hero-text">
-      <p class="eyebrow reveal">Software engineer in Islamabad</p>
+      <p class="eyebrow reveal">Engineer in Islamabad</p>
       <h1 class="reveal">Somewhere in your company, someone is doing by hand what software <em>should</em> be doing.</h1>
       <p class="hero-sub reveal">I'm Mahnoor. I find that work and replace it with something that runs on its own. Mostly Salesforce, API integrations and web apps, with some machine learning when the data is there.</p>
       <div class="hero-actions reveal">
@@ -193,21 +193,24 @@
       </div>
     </article>
 
-    <!-- Case: Leakage -->
+    <!-- Case: UK Road Risk & Dispatch Planner (live) -->
     <article class="case case-flip container" id="case-leakage">
       <div class="case-media reveal">
-        <div class="figure-card">
-          <img src="img/leakage.webp" alt="Chart comparing model results with and without leaking columns" loading="lazy">
-        </div>
+        <a class="browser" href="https://mahnoor-maleeka.github.io/uk-road-risk-planner/" target="_blank" rel="noopener">
+          <div class="browser-bar"><i></i><i></i><i></i><span>mahnoor-maleeka.github.io/uk-road-risk-planner</span></div>
+          <img src="img/roadrisk.webp" alt="UK Road Risk and Dispatch Planner showing calibrated risk score, route controls, and factor breakdown" loading="lazy" width="1440" height="900">
+        </a>
       </div>
       <div class="case-body reveal">
-        <div class="case-tags"><span class="tag tag-ml">Data science</span><span class="tag">Group project</span></div>
-        <h3>Road collision severity: the leakage audit</h3>
-        <p class="case-problem"><b>The problem:</b> predict how serious a road collision will be from 100,000 UK records. Easy to get a great score, and easy for that score to be fake.</p>
-        <p>My part was the exploratory analysis and the leakage audit. I went through every column and asked one question: would we actually know this at the moment of the crash? Several we wouldn't, and keeping them made the model look far better than it really was.</p>
-        <p class="stack-line">Apache Spark · Python · pandas</p>
+        <div class="case-tags"><span class="tag tag-ml">Data science</span><span class="tag tag-web">Web app</span><span class="tag tag-live">Live</span></div>
+        <h3>UK Road Risk and Dispatch Planner</h3>
+        <p class="case-problem"><b>The problem:</b> 100,927 UK road collisions from 2024 are easy to score falsely if you leave post-event columns in. Once you strip leakage out, a single 0.57 F1 number is hard for a safety or dispatch team to actually use.</p>
+        <p>I audited all 44 raw columns, removed 6 leaking post-event fields plus a hidden proxy (special conditions at site, Cramer's V = 0.946), and turned the clean pre-crash model into a live web app. It scores shift conditions against the 24.8% UK baseline, maps 180 real crash clusters and top road corridors, shows a 24-hour risk heatmap, and lets you test alert thresholds against the leaky model.</p>
+        <p class="stack-line">Python · scikit-learn · React · TypeScript · Leaflet · Tailwind · GitHub Actions</p>
         <div class="case-links">
-          <a href="https://github.com/Mahnoor-Maleeka/Tools-and-Technique-Project" target="_blank" rel="noopener" class="btn btn-accent">Source code</a>
+          <a href="https://mahnoor-maleeka.github.io/uk-road-risk-planner/" target="_blank" rel="noopener" class="btn btn-accent">Open live app</a>
+          <a href="https://github.com/Mahnoor-Maleeka/uk-road-risk-planner" target="_blank" rel="noopener" class="text-link">App code</a>
+          <a href="https://github.com/Mahnoor-Maleeka/Tools-and-Technique-Project" target="_blank" rel="noopener" class="text-link">Leakage audit</a>
         </div>
       </div>
     </article>
