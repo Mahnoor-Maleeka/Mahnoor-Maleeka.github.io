@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahnoor Maleeka Shahzad</title>
+  <meta name="description" content="Mahnoor Maleeka Shahzad, software engineer in Islamabad. Salesforce development, API integrations, web apps and data science projects.">
+  <meta property="og:title" content="Mahnoor Maleeka Shahzad">
+  <meta property="og:description" content="Software engineer in Islamabad. I build tools that replace slow, manual work.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="name" href="#top">Mahnoor Maleeka Shahzad</a>
+    <nav>
+      <a href="#crm">CRM</a>
+      <a href="#data">Data &amp; ML</a>
+      <a href="#web">Web</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="intro">
+    <h1>I build software that replaces slow, manual work.</h1>
+    <p>
+      I'm a software engineer based in Islamabad. For the last few months most of my time has gone into
+      Salesforce for a UK charity, where I write Lightning Web Components, Apex and API integrations that the
+      finance, fundraising and HR teams use every day. Before that I worked on Salesforce at S&amp;P Global and
+      did a full-stack internship at Devsinc.
+    </p>
+    <p>
+      Outside of work I build web apps and machine learning projects, mostly to learn things properly by
+      shipping them. I studied Computer Engineering at GIKI.
+    </p>
+    <p class="links">
+      <a href="mailto:mahnoormaleekaa@gmail.com">mahnoormaleekaa@gmail.com</a>
+      <span aria-hidden="true">/</span>
+      <a href="https://github.com/Mahnoor-Maleeka">GitHub</a>
+      <span aria-hidden="true">/</span>
+      <a href="https://www.linkedin.com/in/mahnoormaleeka">LinkedIn</a>
+    </p>
+  </section>
+
+  <section class="approach">
+    <h2>How I usually work</h2>
+    <ol>
+      <li>
+        <strong>Talk to the people doing the work first.</strong>
+        I ask what they do by hand, where it goes wrong and what they check twice. The real problem is usually
+        one step earlier than the one in the ticket.
+      </li>
+      <li>
+        <strong>Build the smallest thing that removes it.</strong>
+        Then test it in a sandbox with real-looking data, write the tests, and ship it.
+      </li>
+      <li>
+        <strong>Write down what I built.</strong>
+        A short README or handover note, so the next person (often me, three months later) doesn't have to guess.
+      </li>
+    </ol>
+  </section>
+
+  <section id="crm">
+    <h2>CRM and Salesforce</h2>
+    <p class="section-note">
+      Work I've done at Forgotten Women, a UK charity, since June 2026. I can't share the code since it belongs
+      to the client, but I'm happy to walk through any of it in an interview.
+    </p>
+
+    <article class="case">
+      <h3>Gift Aid claims to HMRC, from inside Salesforce</h3>
+      <p><span class="label">The problem.</span>
+        Claiming Gift Aid meant exporting donations to spreadsheets, checking donor names and addresses by hand,
+        and preparing the claim outside the CRM. A missing postcode or a half-filled name was enough to get a
+        donation rejected, and nobody found out until late.
+      </p>
+      <p><span class="label">What I built.</span>
+        An Apex service that checks each donation against the Gift Aid rules, a batch job that flags donors with
+        missing or invalid address details, an XML builder that produces the HMRC claim file and its IRmark
+        checksum, and a Lightning Web Component where staff review the claim and submit it.
+      </p>
+      <p><span class="label">Result.</span>
+        The claim is prepared and checked in one place. Donations that can't be claimed show up with the reason
+        next to them, so the team fixes the data before submitting instead of after a rejection.
+      </p>
+      <p class="stack">Apex, LWC, batch Apex, XML, HTTP callouts, Apex tests</p>
+    </article>
+
+    <article class="case">
+      <h3>Donor Email Hub</h3>
+      <p><span class="label">The problem.</span>
+        Sponsors get different emails and PDF packs depending on the country and type of the child they sponsor.
+        Which template went to whom lived in people's heads, which meant mistakes and a lot of manual sending.
+      </p>
+      <p><span class="label">What I built.</span>
+        A rules object where each row says which template to use for a given country, beneficiary type and
+        category, and whether a PDF must be attached. A Lightning Web Component reads those rules, previews what
+        each donor will get, and a batch class sends the emails in bulk.
+      </p>
+      <p><span class="label">Result.</span>
+        The rules are data now, not memory. Admins can add or change a rule without asking for a code change.
+      </p>
+      <p class="stack">LWC, Apex controller, batch Apex, custom objects, permission sets</p>
+    </article>
+
+    <article class="case">
+      <h3>Orphan Sponsorship Manager and record locking</h3>
+      <p><span class="label">The problem.</span>
+        Sponsorship records were being edited after they should have been final, and some donations needed to
+        be excluded from totals without deleting them.
+      </p>
+      <p><span class="label">What I built.</span>
+        A management screen in LWC, triggers that handle excluded donations on Opportunities and Recurring
+        Donations, a lock field with validation rules so only admins can change a locked record, a history
+        handler, and batch jobs that recalculate beneficiary data and assign pending orphans.
+      </p>
+      <p><span class="label">Result.</span>
+        Locked records stay locked, changes are tracked, and totals across 25,000+ recurring donation records
+        stay correct.
+      </p>
+      <p class="stack">LWC, Apex triggers, validation rules, batch Apex</p>
+    </article>
+
+    <article class="case">
+      <h3>HR attendance portal</h3>
+      <p><span class="label">The problem.</span>
+        Attendance, breaks and leave were tracked manually, which made payroll slow and hard to check.
+      </p>
+      <p><span class="label">What I built.</span>
+        A Force.com Sites portal where staff clock in and out with a PIN and log breaks, managers approve leave,
+        and HR exports the data for payroll.
+      </p>
+      <p class="stack">Salesforce Sites, Visualforce, Apex</p>
+    </article>
+
+    <div class="smaller">
+      <h3>Also</h3>
+      <ul>
+        <li>Finance and event analytics dashboards built as LWCs on the home page.</li>
+        <li>Fixed a contact merge bug that was losing related records, with tests to stop it coming back.</li>
+        <li>Stripe and GoCardless payment data brought into Salesforce, plus Python scripts to reconcile it.</li>
+        <li>Bulk Excel uploads and automated fund allocation for 2,500+ donations a month.</li>
+        <li>Earlier: Lightning component and Apex changes for 100+ users at S&amp;P Global, and moving old
+          Workflow Rules to Flow. Freelance Salesforce work for three clients in the US, UK and Middle East.</li>
+      </ul>
+    </div>
+
+    <article class="case">
+      <h3>SE and RevOps Command Hub <span class="tag">personal project</span></h3>
+      <p>
+        A small Node.js server with no dependencies that takes a Salesforce Opportunity webhook, opens a Jira
+        ticket for a solutions engineer, books hours for whoever has the most free time, posts to Slack, and
+        flags tickets that are about to miss their SLA. I wrote it to understand how these tools talk to each
+        other without hiding behind a framework.
+      </p>
+      <p class="stack">Node.js, REST API, webhooks, node:test
+        &middot; <a href="https://github.com/Mahnoor-Maleeka/se-revops-command-hub">code</a></p>
+    </article>
+  </section>
+
+  <section id="data">
+    <h2>Data science and machine learning</h2>
+
+    <article class="case">
+      <h3>Churn prediction that ends up inside the CRM</h3>
+      <p>
+        Most churn models stay in a notebook. I wanted to see what it takes to get one in front of the account
+        owner. The model predicts 90-day churn risk and expansion likelihood for B2B accounts (on synthetic data
+        I generated), explains the top three reasons for each score, and is served through FastAPI. On the
+        Salesforce side there's an Apex client, a nightly batch job that rescores accounts, a record page
+        component, and a Flow that creates a task when an account turns critical.
+      </p>
+      <p>
+        I trained on earlier quarters and tested on a later one so the model couldn't see the future. Logistic
+        regression reached 0.93 ROC-AUC on that holdout and beat the tree models on calibration.
+      </p>
+      <p class="stack">Python, scikit-learn, FastAPI, Docker, Pytest, Apex, LWC
+        &middot; <a href="https://github.com/Mahnoor-Maleeka/salesforce-churn-intelligence-ai">code</a></p>
+    </article>
+
+    <article class="case">
+      <h3>Road collision severity, UK 2024 data</h3>
+      <p>
+        Group project on about 100,000 UK road collision records. I did the exploratory analysis and the data
+        leakage audit: going through every column and asking whether it would actually be known at the time of
+        the crash. Several weren't, and leaving them in would have made the model look much better than it is.
+      </p>
+      <p class="stack">Apache Spark, Python, pandas
+        &middot; <a href="https://github.com/Mahnoor-Maleeka/Tools-and-Technique-Project">code</a></p>
+    </article>
+
+    <article class="case">
+      <h3>University chatbot API</h3>
+      <p>
+        A chatbot that answers questions about GIKI using scraped university pages, a Chroma vector store for
+        retrieval, and conversation history. It runs as a FastAPI service with a simple chat page and a JSON
+        endpoint.
+      </p>
+      <p class="stack">Python, FastAPI, Chroma, retrieval QA
+        &middot; <a href="https://github.com/Mahnoor-Maleeka/Giki-Uni-chatbot-API-">code</a></p>
+    </article>
+
+    <div class="smaller">
+      <h3>Smaller projects</h3>
+      <ul>
+        <li><a href="https://github.com/Mahnoor-Maleeka/Object-Detection-using-Deep-Learning">Object detection</a>:
+          compared R-CNN, Fast R-CNN, Faster R-CNN and ResNet50 for a robotic vision course.</li>
+        <li><a href="https://github.com/Mahnoor-Maleeka/LSTM-based-generative-Chatbot">LSTM text generator</a>:
+          bidirectional LSTM trained on tweets, with voice input and speech output.</li>
+        <li><a href="https://github.com/Mahnoor-Maleeka/Speech-Signal-Classification">Speech signal classification</a>:
+          signal processing course project on recorded audio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="web">
+    <h2>Web</h2>
+
+    <article class="case">
+      <h3>Gift Aid outreach console</h3>
+      <p>
+        A React and TypeScript version of a workflow I deal with at work: finding donors whose Gift Aid can't be
+        claimed yet, emailing them, and moving the ones who don't reply after seven days into a phone queue. It
+        has filters by platform and date, inline fixes for bad addresses, editable email templates, and numbers
+        at the top that update as you work through the list. All the data is made up.
+      </p>
+      <p class="stack">React, TypeScript, Tailwind CSS, Vite, GitHub Actions
+        &middot; <a href="https://mahnoor-maleeka.github.io/GiftAId-outreach-Model/">try it</a>
+        &middot; <a href="https://github.com/Mahnoor-Maleeka/GiftAId-outreach-Model">code</a></p>
+    </article>
+
+    <div class="smaller">
+      <h3>Earlier</h3>
+      <ul>
+        <li>MERN stack features and REST APIs during my internship at Devsinc.</li>
+        <li><a href="https://github.com/Mahnoor-Maleeka/Election-management-system-based-on-C-plus-plus-linked-lists">Election management system</a>
+          in C++ with my own linked lists, role-based login and file storage. A data structures course project.</li>
+        <li><a href="https://github.com/Mahnoor-Maleeka/javascript-burger-builder">Burger builder</a> in plain JavaScript.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <table class="timeline">
+      <tr>
+        <td class="when">Jun 2026 to now</td>
+        <td><strong>Salesforce Developer and Administrator</strong>, Forgotten Women</td>
+      </tr>
+      <tr>
+        <td class="when">Feb to May 2026</td>
+        <td><strong>Salesforce Technical Consultant</strong> (freelance), Vision Infinity</td>
+      </tr>
+      <tr>
+        <td class="when">Jun 2024 to Jun 2025</td>
+        <td><strong>Salesforce CRM Developer and Analyst</strong>, S&amp;P Global</td>
+      </tr>
+      <tr>
+        <td class="when">Jun to Sep 2023</td>
+        <td><strong>Software Engineering Intern</strong>, Devsinc</td>
+      </tr>
+      <tr>
+        <td class="when">2020 to 2024</td>
+        <td><strong>BS Computer Engineering</strong>, GIKI. CGPA 3.45, alumni scholarship.</td>
+      </tr>
+    </table>
+    <p class="tools">
+      Day to day I use JavaScript, TypeScript, Python, Apex and SQL/SOQL, with React, LWC, Node.js and FastAPI.
+      Git and GitHub for everything, Docker when it helps.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      The easiest way to reach me is email: <a href="mailto:mahnoormaleekaa@gmail.com">mahnoormaleekaa@gmail.com</a>.
+      I'm also on <a href="https://www.linkedin.com/in/mahnoormaleeka">LinkedIn</a>.
+    </p>
+  </section>
+
+</main>
+
+<footer class="wrap site-footer">
+  <p>Written by hand in HTML and CSS. Last updated December 2026.</p>
+</footer>
+
+</body>
+</html>
