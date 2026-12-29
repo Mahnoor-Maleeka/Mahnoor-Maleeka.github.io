@@ -87,7 +87,7 @@ h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 14px; }
 
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 
-.logo { font-family: var(--serif); font-size: 24px; text-decoration: none; font-weight: 600; }
+.logo { font-family: var(--serif); font-size: 20px; text-decoration: none; font-weight: 600; white-space: nowrap; }
 .logo span { color: var(--tomato); }
 
 .nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
@@ -386,6 +386,7 @@ h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 14px; }
 
 @media (max-width: 560px) {
   body { font-size: 16px; }
+  .logo { font-size: 16.5px; }
   .container { padding: 0 20px; }
   .hero { padding-top: 44px; }
   .ticket-stack { height: 400px; margin: 0 8px; }
